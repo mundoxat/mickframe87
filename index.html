@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mick xatframe</title>
+  <link rel="icon" href="https://xat.com/content/web/R00228/img/favicon-32x32.png" sizes="32x32" type="image/png">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Background stage -->
+  <div class="stage" aria-hidden="true">
+    <div class="bg"></div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+    <div class="flicker"></div>
+    <div class="beam beam-l"></div>
+    <div class="beam beam-r"></div>
+    <canvas id="sparks" class="sparks"></canvas>
+  </div>
+
+  <!-- Unconventional filmstrip frame -->
+  <main class="filmstrip" id="filmstrip">
+    <aside class="perfs" aria-hidden="true">
+      <span class="perf"></span><span class="perf"></span><span class="perf"></span><span class="perf"></span>
+      <span class="perf"></span><span class="perf"></span><span class="perf"></span><span class="perf"></span>
+      <span class="perf"></span><span class="perf"></span><span class="perf"></span><span class="perf"></span>
+    </aside>
+
+    <section class="reel" id="reel">
+      <div class="plasma" aria-hidden="true"></div>
+      <div class="gloss" aria-hidden="true"></div>
+
+      <!-- Opening credits -->
+      <header class="credits">
+        <div class="tag">NOW PRESENTING</div>
+        <h1 class="title" id="title">MICK - 10004!</h1>
+        <div class="tag sub" id="subtitle">XATFRAME ♥</div>
+      </header>
+
+      <!-- Profile frame -->
+      <section class="profile">
+        <div class="portraitWrap">
+          <div class="portraitRing" aria-hidden="true"></div>
+          <img class="portrait" src="https://media.tenor.com/1RPuXGj5r7YAAAAm/meowbah-meowbahh.webp" alt="Profile image" />
+          <div class="stamp" aria-hidden="true">RATED ★★★★★</div>
+        </div>
+
+        <div class="bioBlock">
+          <p class="bio">
+            
+          </p>
+
+          <div class="stats">
+            <div class="stat">
+              <div class="num" data-count="1200000">1.2M</div>
+              <div class="lbl">Followers</div>
+            </div>
+            <div class="stat">
+              <div class="num" data-count="147">147</div>
+              <div class="lbl">Following</div>
+            </div>
+            <div class="stat">
+              <div class="num" data-count="1">1</div>
+              <div class="lbl">Posts</div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn" id="btnFriends" type="button">
+              <span class="btnIco">🎭</span> Friends
+            </button>
+            <button class="btn" id="btnPhotos" type="button">
+              <span class="btnIco">🎞</span> Photos
+            </button>
+            <a class="btn" href="https://xat.com/Trade" target="_blank" rel="noopener">
+              <span class="btnIco">🧷</span> Trade
+            </a>
+          </div>
+
+          <button class="mode" id="btnMode" type="button" aria-label="Toggle dark/light mode">
+            <span class="modeDot" aria-hidden="true"></span>
+            <span class="modeText" id="modeText">Dark mode</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Tiny “now playing” ticker -->
+      <div class="ticker" aria-hidden="true">
+        <div class="tickerTrack">
+          <span>MICK ♥ </span><i></i>
+          <span>MICK ♥</span><i></i>
+          <span>MICK ♥</span><i></i>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Friends (Cast) modal -->
+  <div class="modal" id="modalFriends" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modalCard" role="document">
+      <div class="modalTop">
+        <h2>🎭 Friends </h2>
+        <button class="iconBtn" type="button" data-close aria-label="Close">✕</button>
+      </div>
+
+      <div class="castGrid">
+        <div class="castItem"><img src="https://media.tenor.com/db96_0PFMpcAAAAM/ano-natsu-ano-natsu-de-matteru.gif" alt=""><span>MICK</span></div>
+        <div class="castItem"><img src="https://media.tenor.com/COgq7y-H9x0AAAAM/rikka-takanashi-love-chunibyo-%26-other-delusions.gif" alt=""><span>MICK</span></div>
+        <div class="castItem"><img src="https://media.tenor.com/j8dwT9wdyc8AAAAm/evernight-anime.webp" alt=""><span>MICK</span></div>
+      </div>
+
+      <div class="modalBottom">
+        <button class="btnWide" type="button" data-close>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photos fullscreen gallery -->
+  <div class="gallery" id="gallery" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="galleryTop">
+      <div class="galleryTitle">🎞 Photos</div>
+      <button class="iconBtn" type="button" data-close-gallery aria-label="Close">✕</button>
+    </div>
+
+    <div class="galleryWall" id="galleryWall">
+      <button class="frame" type="button" data-img="https://media.tenor.com/NW8E0pXuxrMAAAAM/anime-tio.gif">
+        <img src="https://media.tenor.com/NW8E0pXuxrMAAAAM/anime-tio.gif" alt="Photo 1">
+      </button>
+      <button class="frame" type="button" data-img="https://media.tenor.com/ZafC06r3sksAAAAM/anime-anime-girl.gif">
+        <img src="https://media.tenor.com/ZafC06r3sksAAAAM/anime-anime-girl.gif" alt="Photo 2">
+      </button>
+      <button class="frame" type="button" data-img="https://media.tenor.com/Zn2Ya64VLHYAAAAM/kaname-raana-kaname-rana.gif">
+        <img src="https://media.tenor.com/Zn2Ya64VLHYAAAAM/kaname-raana-kaname-rana.gif" alt="Photo 3">
+      </button>
+      <button class="frame" type="button" data-img="https://media.tenor.com/PpFNMx6EoJYAAAAM/anime-frieren.gif">
+        <img src="https://media.tenor.com/PpFNMx6EoJYAAAAM/anime-frieren.gif" alt="Photo 4">
+      </button>
+    </div>
+
+    <!-- Lightbox viewer (huge) -->
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+      <button class="nav prev" type="button" aria-label="Previous">‹</button>
+      <img id="lightboxImg" alt="Expanded photo">
+      <button class="nav next" type="button" aria-label="Next">›</button>
+      <button class="iconBtn lbClose" type="button" aria-label="Close">✕</button>
+      <div class="lbHint">MICK - 10004!</div>
+    </div>
+  </div>
+
+  <!-- Mini YouTube Player (autoplay muted) -->
+<div class="ytp" id="ytp" aria-label="Mini YouTube player">
+  <div class="ytpCard">
+    <div class="ytpBadge" aria-hidden="true">♪</div>
+
+    <div class="ytpMeta">
+      <div class="ytpTitle">Now Playing</div>
+      <div class="ytpTrack">Alec Benjamin - Let Me Down Slowly!</div>
+      <div class="ytpHint" id="ytpHint">Autoplay starts muted (browser rule).</div>
+    </div>
+
+    <div class="ytpBtns">
+      <button class="ytpBtn" id="ytpMute" type="button" aria-label="Mute/Unmute">🔇</button>
+      <a class="ytpBtn" id="ytpOpen" href="https://www.youtube.com/watch?v=50VNCymT-Cs" target="_blank" rel="noopener" aria-label="Open on YouTube">↗</a>
+    </div>
+
+    <!-- Hidden iframe (audio source) -->
+    <iframe
+      id="ytpFrame"
+      class="ytpFrame"
+      src="https://www.youtube.com/watch?v=50VNCymT-Cs?autoplay=1&mute=1&loop=1&playlist=izGwDsrQ1eQ&playsinline=1&controls=0&rel=0&modestbranding=1"
+      title="YouTube audio"
+      frameborder="0"
+      allow="autoplay; encrypted-media"
+      referrerpolicy="strict-origin-when-cross-origin"
+    ></iframe>
+  </div>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
